@@ -1,0 +1,69 @@
+version: '3.8'
+
+services:
+  # Development service
+  app:
+    build:
+      context: .
+      target: development
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app
+      - /app/node_modules
+    environment:
+      - NODE_ENV=development
+      - REACT_APP_API_URL=${REACT_APP_API_URL:-https://api.proca.app/api}
+      - REACT_APP_CONFIG_FOLDER=${REACT_APP_CONFIG_FOLDER:-config}
+      - REACT_APP_STRIPE_PUBLIC_KEY=${REACT_APP_STRIPE_PUBLIC_KEY}
+      - AUTH_USER=${AUTH_USER}
+      - AUTH_PASSWORD=${AUTH_PASSWORD}
+      - PUBLIC_URL=${PUBLIC_URL}
+      - INLINE_RUNTIME_CHUNK=false
+      - REACT_APP_NAME=${REACT_APP_NAME:-@proca/widget}
+    env_file:
+      - .env
+    stdin_open: true
+    tty: true
+    networks:
+      - proca-network
+
+  # Worker service (background processes)
+  worker:
+    build:
+      context: .
+      target: worker
+    environment:
+      - NODE_ENV=production
+      - REACT_APP_API_URL=${REACT_APP_API_URL:-https://api.proca.app/api}
+      - AUTH_USER=${AUTH_USER}
+      - AUTH_PASSWORD=${AUTH_PASSWORD}
+    env_file:
+      - .env
+    depends_on:
+      - app
+    networks:
+      - proca-network
+    restart: unless-stopped
+
+  # Production service with nginx
+  production:
+    build:
+      context: .
+      target: production
+    ports:
+      - "8080:80"
+    environment:
+      - NODE_ENV=production
+    networks:
+      - proca-network
+    restart: unless-stopped
+    profiles:
+      - production
+
+networks:
+  proca-network:
+    driver: bridge
+
+volumes:
+  node_modules:

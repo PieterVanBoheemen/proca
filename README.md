@@ -60,6 +60,24 @@ Front and back are clearly separated. the backend is headless, ie it only provid
 
 # Setup and 3 min intro
 
+## Docker Setup (Recommended)
+
+The easiest way to get started is using Docker:
+
+```bash
+git clone https://github.com/TechToThePeople/proca
+cd proca
+cp .env.example .env
+# Edit .env with your credentials
+docker-compose up app
+```
+
+Visit `http://localhost:3000` to see the widget in action.
+
+For detailed Docker instructions, see [DOCKER.md](./DOCKER.md)
+
+## Manual Setup
+
 - `git clone` this repository
 - `npm install`
 - `cp .env.example .env` and put your login + pwd (either your account on our server or your install)

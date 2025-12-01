@@ -1,0 +1,34 @@
+# Example docker-compose override file for local customization
+# Copy this file to docker-compose.override.yml and customize as needed
+# docker-compose.override.yml is automatically loaded by docker-compose
+
+version: '3.8'
+
+services:
+  app:
+    # Override port mapping if needed
+    # ports:
+    #   - "3001:3000"
+
+    # Add additional environment variables
+    # environment:
+    #   - DEBUG=true
+
+    # Override volumes if needed
+    # volumes:
+    #   - ./custom-config:/app/config
+
+  # Add additional services for local development
+  # postgres:
+  #   image: postgres:14-alpine
+  #   environment:
+  #     POSTGRES_DB: proca
+  #     POSTGRES_USER: proca
+  #     POSTGRES_PASSWORD: proca
+  #   volumes:
+  #     - postgres-data:/var/lib/postgresql/data
+  #   networks:
+  #     - proca-network
+
+# volumes:
+#   postgres-data:
